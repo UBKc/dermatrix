@@ -158,4 +158,4 @@ Kodu küçük bir deneme veri setiyle baştan sona çalıştırıp test ettim. B
 
 ## Lisans
 
-MIT
+Kod MIT. Veri seti ve model ağırlıkları repoda yok. DermNet görüntüleri DermNet'in [görüntü lisansına](https://dermnetnz.org/image-licence) tabi: filigranlı görüntüler CC BY-NC-ND 4.0 koşullarıyla, kaynak gösterilerek ve ticari olmayan amaçla kullanılabiliyor.
