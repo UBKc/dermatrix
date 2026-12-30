@@ -37,8 +37,9 @@ egitim_y = np.array(tum.targets)[sira[ayrim:]]
 agirlik = compute_class_weight("balanced", classes=np.unique(egitim_y), y=egitim_y)
 kayip_fn = nn.CrossEntropyLoss(weight=torch.tensor(agirlik, dtype=torch.float32).to(cihaz), label_smoothing=0.1)
 
-egitim_dl = DataLoader(egitim, BATCH, shuffle=True, num_workers=2)
-dogrulama_dl = DataLoader(dogrulama, BATCH, num_workers=2)
+# worker acmiyorum, windows'ta ana koruma olmadan cokuyor
+egitim_dl = DataLoader(egitim, BATCH, shuffle=True)
+dogrulama_dl = DataLoader(dogrulama, BATCH)
 
 model = timm.create_model("vit_small_patch16_224", pretrained=True, num_classes=5).to(cihaz)
 
@@ -77,3 +78,17 @@ egit(30, 1e-3)
 for ad, p in model.named_parameters():
     p.requires_grad = ad.startswith("head") or any(ad.startswith(f"blocks.{i}.") for i in range(8, 12))
 egit(15, 1e-5)
+
+# en iyi modelle test kumesi, istatistik.py bu dosyayi kullaniyor
+# siralama degerlendir.py ile ayni olmali (sinif klasoru, sonra dosya adi), testler goruntu goruntu karsilastiriyor
+model.load_state_dict(torch.load("modeller/vit_small_best.pt", map_location=cihaz))
+model.eval()
+test_dl = DataLoader(datasets.ImageFolder(f"{VERI}/test", test_tf), BATCH)
+dogru = []
+with torch.no_grad():
+    for x, y in test_dl:
+        dogru.append((model(x.to(cihaz)).argmax(1).cpu() == y).numpy().astype(int))
+dogru = np.concatenate(dogru)
+os.makedirs("sonuclar", exist_ok=True)
+np.save("sonuclar/vit_small_dogru.npy", dogru)
+print(f"test dogrulugu {dogru.mean():.4f}")

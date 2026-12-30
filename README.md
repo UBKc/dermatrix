@@ -140,7 +140,10 @@ veri/
 pip install -r requirements.txt
 python egitim.py --model efficientnetb0
 python degerlendir.py --model efficientnetb0
-# diger modeller icin --model degistirilerek tekrarlanir, vit icin: python vit_egitim.py
+# diger modeller icin --model degistirilerek tekrarlanir
+# vit ayri kurulum istiyor, istatistik.py 5 modelin de sonucunu bekliyor
+pip install -r requirements-vit.txt
+python vit_egitim.py
 python istatistik.py
 python gradcam.py foto.jpg
 python api.py
