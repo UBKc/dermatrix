@@ -45,7 +45,7 @@ dogrulama = dogrulama_gen.flow_from_directory(
     class_mode="categorical", subset="validation", shuffle=False, seed=42)
 print("siniflar:", egitim.class_indices)
 
-# siniflar dengesiz (mantar 6878, saglikli 1997 goruntu), az olan siniflarin hatasi daha agir sayiliyor
+# siniflar dengesiz (mantar 6878, saglikli 1979 goruntu), az olan siniflarin hatasi daha agir sayiliyor
 agirlik = compute_class_weight("balanced", classes=np.unique(egitim.classes), y=egitim.classes)
 sinif_agirlik = dict(enumerate(agirlik))
 print("sinif agirliklari:", {k: round(float(v), 2) for k, v in sinif_agirlik.items()})

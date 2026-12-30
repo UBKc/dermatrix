@@ -1,6 +1,6 @@
 # Dermatrix – Cilt Hastalığı Ön Değerlendirme
 
-*Skin disease pre-assessment: 5 deep learning models compared on 20,213 images (EfficientNetB0 best, 97.87% accuracy), statistical validation with Friedman/Nemenyi, Grad-CAM, and a symptom questionnaire fused with the CNN output.*
+*Skin disease pre-assessment: 5 deep learning models compared on 20,195 images (EfficientNetB0 best, 97.87% accuracy), statistical validation with Friedman/Nemenyi, Grad-CAM, and a symptom questionnaire fused with the CNN output.*
 
 Erzincan Binali Yıldırım Üniversitesi Bilgisayar Mühendisliği bitirme projemiz. Sena Ürenlioğlu ile birlikte geliştirdik, danışmanımız Doç. Dr. Volkan Kaya. Proje, TEKNOFEST 2025'te finale kalan [BioPredict – DeriTanı](https://github.com/UBKc/biopredict-deritani) projemizin devamı.
 
@@ -12,16 +12,16 @@ Bu repoda projenin yapay zekâ kısmı var: model eğitimi, karşılaştırma, i
 
 ## Veri seti
 
-Kaggle ve DermNet NZ'den derlenen, 224x224 boyutunda 20.213 görüntü:
+Kaggle ve DermNet NZ'den derlenen, 224x224 boyutunda 20.195 görüntü:
 
 | Sınıf | Eğitim | Test | Toplam |
 |---|---|---|---|
 | Akne | 1.701 | 539 | 2.240 |
 | Egzama | 3.106 | 1.676 | 4.782 |
 | Mantar | 3.654 | 3.224 | 6.878 |
-| Sağlıklı | 1.633 | 364 | 1.997 |
+| Sağlıklı | 1.633 | 346 | 1.979 |
 | Sedef | 2.834 | 1.482 | 4.316 |
-| **Toplam** | **12.928** | **7.285** | **20.213** |
+| **Toplam** | **12.928** | **7.267** | **20.195** |
 
 "Sağlıklı" sınıfına sadece yüz değil el, kol, omuz ve tırnak görüntüleri de eklendi. Böylece model "yüz = sağlıklı" gibi yanlış bir kısayol öğrenmek yerine dokudaki bozukluğa bakmayı öğreniyor.
 
@@ -53,7 +53,7 @@ Eğitim NVIDIA RTX 5060 Ti üzerinde yapıldı.
 
 ## Sonuçlar
 
-### Model karşılaştırması (7.285 test görüntüsü)
+### Model karşılaştırması (7.267 test görüntüsü)
 
 | Model | Doğruluk | F1 |
 |---|---|---|
@@ -63,18 +63,18 @@ Eğitim NVIDIA RTX 5060 Ti üzerinde yapıldı.
 | ViT_Small | %96,95 | 0,961 |
 | ResNet50 | %96,67 | 0,960 |
 
-EfficientNetB0'ın değerleri aşağıdaki sınıf bazlı tablodan. Diğer modellerin değerleri tezdeki karşılaştırma tablosundan.
+EfficientNetB0'ın değerleri aşağıdaki sınıf bazlı tablodan, o tablo da tezdeki karışıklık matrisinden hesaplandı. Diğer modellerin değerleri tezdeki karşılaştırma tablosundan.
 
 ### EfficientNetB0 sınıf bazlı
 
 | Sınıf | Kesinlik | Duyarlılık | F1 | Test görüntüsü |
 |---|---|---|---|---|
-| Akne | 0,976 | 0,976 | 0,976 | 539 |
-| Egzama | 0,938 | 0,974 | 0,955 | 1.676 |
-| Mantar | 0,999 | 0,993 | 0,996 | 3.224 |
-| Sağlıklı | 0,939 | 0,984 | 0,961 | 364 |
-| Sedef | 0,974 | 0,951 | 0,962 | 1.482 |
-| **Makro ortalama** | **0,965** | **0,975** | **0,970** | 7.285 |
+| Akne | 0,962 | 0,976 | 0,969 | 539 |
+| Egzama | 0,963 | 0,974 | 0,969 | 1.676 |
+| Mantar | 0,998 | 0,994 | 0,996 | 3.224 |
+| Sağlıklı | 0,932 | 0,983 | 0,956 | 346 |
+| Sedef | 0,971 | 0,951 | 0,961 | 1.482 |
+| **Makro ortalama** | **0,965** | **0,975** | **0,970** | 7.267 |
 
 En çok karışan ikili **egzama ve sedef**. İkisinde de kızarıklık, pullanma ve kronik lezyon var, görüntüden ayırmak zor. Bu hata 5 modelin hepsinde görüldü. Mantar ise halka şeklindeki lezyonu sayesinde neredeyse hatasız ayrılıyor.
 
